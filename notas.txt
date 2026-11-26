@@ -29,3 +29,31 @@ Porque la ventana, al crearse, lee las tareas de la tabla. Si la tabla no existi
 8. La tabla tiene un id que todavía no se usa: ¿para qué sirve?
 
 Identifica cada tarea aunque haya dos con el mismo texto. Hará falta para eliminar una tarea concreta: será un paso posterior.
+-----------------------------------------------------------------------------------------------------------------
+1. ¿Por qué se borra por id y no por texto?
+
+Porque puede haber dos tareas con el mismo texto. DELETE FROM tareas WHERE texto = ? las borraría las dos; con el id, que es único, se borra solo la elegida.
+
+2. ¿Dónde se guarda el id de cada tarea, si en la lista solo se ve el texto?
+
+En la propia fila de la lista. Cada fila (QListWidgetItem) guarda varios datos, cada uno con un rol: en DisplayRole, el texto que se ve; en UserRole, el id, que no se ve. Se escribe con setData(Qt.ItemDataRole.UserRole, id_tarea) al cargar la lista y se lee con data(Qt.ItemDataRole.UserRole) al eliminar.
+
+3. ¿Por qué se vuelve a cargar la lista después de añadir?
+
+Porque el id de una tarea nueva lo pone la base de datos al guardarla. Si se añadiera a la lista a mano, como en el paso 3, esa fila no tendría id en UserRole y no se podría eliminar hasta volver a abrir la aplicación.
+
+4. ¿Por qué cargar_tareas empieza con clear()?
+
+Porque añade a la lista todas las tareas de la base de datos. Sin vaciarla antes, cada carga repetiría las que ya estaban.
+
+5. ¿Qué es itemSelectionChanged y por qué se usa?
+
+Es la señal que emite la lista cada vez que cambia la selección. Conectándola con actualizar_boton_eliminar, el botón se activa o desactiva solo, en el momento justo, sin comprobarlo en ningún otro sitio.
+
+6. ¿Por qué eliminar_tarea no comprueba si hay alguna tarea elegida?
+
+Porque el botón solo está activado cuando la hay. Desactivar lo que no se puede hacer es más claro para quien usa la aplicación que dejarlo pulsar y mostrarle un error.
+
+7. ¿Qué hace for id_tarea, texto in bd.obtener_tareas():?
+
+Cada elemento de la lista que devuelve obtener_tareas es una tupla de dos valores, (id, texto). Al poner dos variables en el for, Python reparte cada tupla: el primer valor en id_tarea y el segundo en texto.
