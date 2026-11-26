@@ -1,6 +1,7 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLineEdit, QListWidget, QListWidgetItem, QPushButton, QVBoxLayout, QWidget
 import bd
+import estilos
 class VentanaTodo(QWidget):
     def __init__(self):
         super().__init__()
@@ -11,6 +12,13 @@ class VentanaTodo(QWidget):
         self.boton_anadir = QPushButton("Añadir tarea")
         self.lista = QListWidget()
         self.boton_eliminar = QPushButton("Eliminar tarea")
+        # El nombre de cada control, para que la hoja de estilo sepa a cuál se refiere cada regla
+        self.campo.setObjectName("campo")
+        self.boton_anadir.setObjectName("boton_anadir")
+        self.lista.setObjectName("lista")
+        self.boton_eliminar.setObjectName("boton_eliminar")
+        # Los colores: la hoja de estilo de estilos.py se aplica a la ventana y a todo lo que contiene
+        self.setStyleSheet(estilos.ESTILO)
         # La distribución: uno debajo de otro, en este orden
         capa = QVBoxLayout(self)
         capa.addWidget(self.campo)
