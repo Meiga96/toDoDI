@@ -1,3 +1,23 @@
+¿Por qué el campo y la lista se guardan con self y la distribución no?
+
+Porque anadir_tarea necesita leer el campo y añadir a la lista, y es otro método: solo puede llegar a ellos si están guardados en la ventana, con self. La distribución solo se usa en el __init__.
+
+2. ¿Por qué el orden de los addWidget importa?
+
+Porque QVBoxLayout coloca los controles uno debajo de otro, en el orden en que se añaden. Cambiando el orden, cambia la ventana sin tocar nada más.
+
+3. ¿Para qué sirve strip()?
+
+Quita los espacios del principio y del final. Así, un texto con solo espacios se queda vacío y no se añade como tarea, y « Repasar DI » se guarda como «Repasar DI».
+
+4. ¿Qué es if texto:?
+
+En Python, un texto vacío cuenta como falso. if texto: significa «si hay algo escrito».
+
+5. ¿Por qué se pierden las tareas al cerrar la ventana?
+
+Porque solo están en la lista de la ventana, en la memoria del programa. Al cerrar, el programa termina y la memoria se libera. Para conservarlas hay que guardarlas en algún sitio, por ejemplo en una base de datos: será un paso posterior.
+----------------------------------------------------------------
 1. ¿Por qué el SQL va en un archivo aparte, bd.py?
 
 Para separar responsabilidades: ventana.py se ocupa de la interfaz y bd.py, de los datos. Si mañana las tareas se guardaran de otra forma, solo cambiaría bd.py; la ventana seguiría llamando a las mismas funciones.
@@ -57,3 +77,27 @@ Porque el botón solo está activado cuando la hay. Desactivar lo que no se pued
 7. ¿Qué hace for id_tarea, texto in bd.obtener_tareas():?
 
 Cada elemento de la lista que devuelve obtener_tareas es una tupla de dos valores, (id, texto). Al poner dos variables en el for, Python reparte cada tupla: el primer valor en id_tarea y el segundo en texto.
+--------------------------------------------------------------------------------------------
+¿Por qué los colores van en un archivo aparte?
+
+Por lo mismo que el SQL va en bd.py: cada archivo, una responsabilidad. ventana.py dice qué controles hay y qué hacen; estilos.py, cómo se ven. Para cambiar un color se toca solo estilos.py.
+
+2. ¿Para qué sirve setObjectName?
+
+Le da a cada control un nombre que Qt conoce. Las reglas de la hoja de estilo usan ese nombre, con # delante, para saber a qué control se aplican. Sin setObjectName("campo"), la regla #campo no encontraría ningún control y el campo seguiría blanco.
+
+3. ¿Por qué basta self.setStyleSheet(...) una vez, en la ventana?
+
+Porque una hoja de estilo vale para el control al que se aplica y para todos los que contiene. Aplicada a la ventana, llega al campo, a los botones y a la lista.
+
+4. ¿Qué es :disabled?
+
+Un estado: la regla #boton_eliminar:disabled solo se aplica cuando el botón está desactivado. Así el botón cambia de aspecto solo, sin código, cada vez que setEnabled lo activa o lo desactiva. Hay más estados, como :hover (el ratón encima) o :pressed (mientras se pulsa).
+
+5. ¿Qué pasa si se quita border: none de un botón?
+
+El botón conserva el borde del estilo del sistema alrededor del color, y queda menos plano. Además, la documentación de Qt avisa de que, con algunos estilos, el borde del sistema tapa el color de fondo de un botón y el color no se ve; con border: none, el botón se ve igual en todos.
+
+6. ¿Se pueden poner los colores sin hoja de estilo?
+
+Se podría llamar a setStyleSheet en cada control, con su propio texto, por ejemplo self.campo.setStyleSheet("background-color: white;"). Funciona, pero el aspecto queda repartido por el código de la ventana. Con una sola hoja en estilos.py, todo está en un sitio.
