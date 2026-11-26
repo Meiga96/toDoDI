@@ -1,0 +1,31 @@
+1. ¿Por qué el SQL va en un archivo aparte, bd.py?
+
+Para separar responsabilidades: ventana.py se ocupa de la interfaz y bd.py, de los datos. Si mañana las tareas se guardaran de otra forma, solo cambiaría bd.py; la ventana seguiría llamando a las mismas funciones.
+
+2. ¿Por qué el texto va en un ? y no pegado dentro del SQL?
+
+Con ?, sqlite3 pasa el texto aparte, como un valor. Si se pegara dentro de la consulta, una tarea con un apóstrofo, como Revisar l'agenda, rompería el SQL, porque en SQL los textos van entre comillas simples, y alguien podría escribir algo que se ejecutara como SQL: es la inyección SQL.
+
+3. ¿Por qué (texto,) lleva una coma?
+
+Porque execute espera los valores en una tupla, aunque solo haya uno. (texto) es solo texto entre paréntesis; (texto,), con la coma, es una tupla de un elemento.
+
+4. ¿Para qué sirve IF NOT EXISTS?
+
+crear_bd() se ejecuta cada vez que se abre la aplicación. La primera vez crea la tabla; las siguientes, como ya existe, no hace nada. Sin IF NOT EXISTS, la segunda vez daría un error porque la tabla ya está creada.
+
+5. ¿Qué pasa si se olvida el commit()?
+
+La tarea no se guarda: al cerrar la conexión sin confirmar, SQLite descarta los cambios. Al volver a abrir la aplicación, la tarea no estaría.
+
+6. ¿Para qué sirve la función auxiliar ejecutar_sql?
+
+Para no repetir lo mismo en cada función: abrir, ejecutar, confirmar y cerrar están escritos una sola vez. Las funciones quedan en una línea, se ve mejor qué consulta hace cada una y, si hubiera que cambiar algo de la conexión (por ejemplo, el archivo de la base de datos), se cambia en un solo sitio.
+
+7. ¿Por qué se llama a bd.crear_bd() en main.py y antes de crear la ventana?
+
+Porque la ventana, al crearse, lee las tareas de la tabla. Si la tabla no existiera todavía, obtener_tareas() fallaría. Y va en main.py porque es preparar la aplicación antes de arrancarla, no parte de la ventana.
+
+8. La tabla tiene un id que todavía no se usa: ¿para qué sirve?
+
+Identifica cada tarea aunque haya dos con el mismo texto. Hará falta para eliminar una tarea concreta: será un paso posterior.
