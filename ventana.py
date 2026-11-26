@@ -11,6 +11,7 @@ class VentanaTodo(QWidget):
         self.campo = QLineEdit()
         self.boton_anadir = QPushButton("Añadir tarea")
         self.lista = QListWidget()
+        self.lista.setSelectionMode(QListWidget.SelectionMode.MultiSelection)
         self.boton_eliminar = QPushButton("Eliminar tarea")
         # El nombre de cada control, para que la hoja de estilo sepa a cuál se refiere cada regla
         self.campo.setObjectName("campo")

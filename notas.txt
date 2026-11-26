@@ -101,3 +101,4 @@ El botón conserva el borde del estilo del sistema alrededor del color, y queda 
 6. ¿Se pueden poner los colores sin hoja de estilo?
 
 Se podría llamar a setStyleSheet en cada control, con su propio texto, por ejemplo self.campo.setStyleSheet("background-color: white;"). Funciona, pero el aspecto queda repartido por el código de la ventana. Con una sola hoja en estilos.py, todo está en un sitio.
+-----------------------------------------------------------------
